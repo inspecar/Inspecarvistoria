@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INSPECAR - Vistoria Veicular e Laudos Cautelares em Criciúma</title>
+    
+    <meta name="description" content="INSPECAR Vistoria Veicular em Criciúma (Bairro Nossa Senhora da Salete). Vistoria Cautelar, Transferência, Consultas de Leilão e mais.">
+    <meta property="og:title" content="INSPECAR - Vistoria Veicular e Laudos Cautelares">
+    <meta property="og:description" content="Segurança, confiança e transparência em cada vistoria. Agende via WhatsApp.">
+    <meta property="og:image" content="fotofundo.jpeg">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --brand-green: #67B823;
+            --brand-green-hover: #559B1B;
+            --brand-red: #E52427;
+            --bg-light: #ffffff;
+            --bg-surface: #f8fafc;
+            --bg-surface-elevated: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.1);
+            --shadow-green: 0 8px 25px rgba(103, 184, 35, 0.2);
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-padding {
+            padding: 5rem 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 750px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: rgba(103, 184, 35, 0.12);
+            color: #437a13;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            border: 1px solid rgba(103, 184, 35, 0.4);
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            letter-spacing: -0.5px;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 0.9rem 1.8rem;
+            font-weight: 700;
+            font-size: 1rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--brand-green);
+            color: #ffffff;
+            box-shadow: 0 4px 16px rgba(103, 184, 35, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--brand-green-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(103, 184, 35, 0.5);
+        }
+
+        .logo-img {
+            max-height: 140px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .footer-logo-img {
+            max-height: 160px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        .top-bar {
+            background-color: #0f172a;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            padding: 0.6rem 0;
+            border-bottom: 2px solid var(--brand-green);
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-bar-info {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .top-bar-info span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .top-bar-info i {
+            color: var(--brand-green);
+        }
+
+        .navbar {
+            background-color: rgba(255, 255, 255, 0.95);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 100px;
+            padding-top: 0.5rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--brand-green);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .navbar .btn-primary {
+            display: none;
+        }
+
+        @media (min-width: 768px) {
+            .navbar .btn-primary {
+                display: inline-flex;
+            }
+        }
+
+        .hero {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(248, 250, 252, 0.98) 100%), 
+                        url('fotofundo.jpeg') center/cover no-repeat;
+            padding: 3.5rem 0 5rem;
+        }
+
+        .hero-header {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.5px;
+            color: var(--text-dark);
+            margin-top: 0.75rem;
+        }
+
+        .hero-fusion-banner {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 2px solid rgba(103, 184, 35, 0.3);
+            box-shadow: var(--shadow-green);
+            margin-bottom: 3rem;
+        }
+
+        .hero-fusion-img {
+            width: 100%;
+            max-height: 480px;
+            object-fit: cover;
+        }
+
+        .hero-fusion-content {
+            padding: 1.5rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .hero-fusion-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.4;
+        }
+
+        .hero-fusion-logo {
+            max-height: 55px;
+            width: auto;
+            object-fit: contain;
+            flex-shrink: 0;
+        }
+
+        .hero-form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            padding: 2.5rem;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-green);
+        }
+
+        .hero-form-container h3 {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        .hero-form-container p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 0.35rem;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            color: var(--text-dark);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--brand-green);
+            box-shadow: 0 0 0 3px rgba(103, 184, 35, 0.2);
+        }
+
+        .services-bg {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            position: relative;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--brand-green);
+            transition: var(--transition);
+            overflow: hidden;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 2rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.45) 0%, rgba(15, 23, 42, 0.95) 100%);
+            transition: var(--transition);
+            z-index: 1;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-green);
+            border-color: var(--brand-green);
+        }
+
+        .service-card:hover::before {
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0.3) 0%, rgba(15, 23, 42, 0.98) 100%);
+        }
+
+        .service-content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--brand-green);
+            color: #ffffff;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 12px rgba(103, 184, 35, 0.4);
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            color: #e2e8f0;
+            font-size: 0.92rem;
+            line-height: 1.5;
+        }
+
+        .card-bg-cautelar { background-image: url('Vistoriacautelar.jpeg'); }
+        .card-bg-leilao { background-image: url('Consultasleilao.jpeg'); }
+        .card-bg-transferencia { background-image: url('Transferencia.jpeg'); }
+        .card-bg-recibo { background-image: url('Segundavia.jpeg'); }
+        .card-bg-placa { background-image: url('Trocadeplaca.jpeg'); }
+        .card-bg-caracteristica { background-image: url('Alteracaocaracteristica.jpeg'); }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .team-card {
+            background-color: #ffffff;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-green);
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-green);
+        }
+
+        .team-avatar {
+            width: 100%;
+            max-width: 280px;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 10%;
+            background-color: #ffffff;
+            border: 5px solid var(--brand-green);
+            box-shadow: 0 8px 24px rgba(103, 184, 35, 0.3);
+            margin-bottom: 1.75rem;
+        }
+
+        .team-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .team-role {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--brand-red);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1.25rem;
+        }
+
+        .team-bio {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+            line-height: 1.6;
+            text-align: left;
+        }
+
+        .history-box {
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-left: 6px solid var(--brand-green);
+            border-radius: var(--radius-md);
+            padding: 2.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .history-box h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .history-box h3 i {
+            color: var(--brand-green);
+        }
+
+        .history-box p {
+            color: var(--text-dark);
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .gallery-bg {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .gallery-subtitle {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .gallery-subtitle i {
+            color: var(--brand-green);
+        }
+
+        .structure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 4rem;
+        }
+
+        .structure-item {
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            height: 320px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .structure-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .structure-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .process-card {
+            background-color: #ffffff;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .process-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--brand-green);
+            box-shadow: var(--shadow-green);
+        }
+
+        .process-img-wrapper {
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            overflow: hidden;
+            background-color: #f1f5f9;
+        }
+
+        .process-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .process-caption {
+            padding: 1rem 0.75rem;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-top: 3px solid var(--brand-green);
+        }
+
+        .google-badge-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            background-color: var(--bg-surface);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(103, 184, 35, 0.4);
+            width: fit-content;
+            margin: 0 auto 3rem;
+        }
+
+        .google-stars {
+            color: #FBBC05;
+            display: flex;
+            gap: 0.2rem;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .review-card {
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-top: 3px solid var(--brand-green);
+            border-radius: var(--radius-md);
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reviewer-avatar {
+            width: 42px;
+            height: 42px;
+            background-color: var(--brand-green);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+        }
+
+        .reviewer-name {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .review-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        .contact-info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            background-color: rgba(103, 184, 35, 0.15);
+            color: var(--brand-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            border: 1px solid rgba(103, 184, 35, 0.3);
+        }
+
+        .contact-details h4 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 0.25rem;
+        }
+
+        .contact-details p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .map-wrapper {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            border-top: 4px solid var(--brand-green);
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            box-shadow: var(--shadow-sm);
+            padding-bottom: 1rem;
+            background-color: #ffffff;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+        }
+
+        .btn-mapa-rota {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            margin: 0 1rem;
+            padding: 0.8rem 1.2rem;
+            background-color: var(--brand-green);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 0.95rem;
+            border-radius: var(--radius-sm);
+            text-align: center;
+            transition: var(--transition);
+        }
+
+        .btn-mapa-rota:hover {
+            background-color: var(--brand-green-hover);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #ffffff;
+            padding: 4rem 0 2rem;
+            border-top: 4px solid var(--brand-green);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand p {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+            max-width: 320px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            color: var(--brand-green);
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--brand-green);
+            padding-left: 4px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 0.85rem;
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: #25D366;
+            color: #FFF;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+        }
+
+        @media (max-width: 992px) {
+            .contact-grid, .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .top-bar { display: none; }
+            .menu-toggle { display: block; }
+            .nav-menu {
+                position: absolute;
+                top: 85px;
+                left: 0;
+                width: 100%;
+                background-color: #ffffff;
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: var(--shadow-md);
+                display: none;
+            }
+            .nav-menu.active { display: flex; }
+            .hero-header h1 { font-size: 1.9rem; }
+            .section-title { font-size: 1.85rem; }
+            .hero-fusion-content { flex-direction: column; text-align: center; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-info">
+                <span><i class="fa-solid fa-location-dot"></i> R. Duzentos e Noventa, 79 - Nossa Sra. da Salete, Criciúma</span>
+                <span><i class="fa-solid fa-clock"></i> Seg a Sex: 08h às 18h</span>
+            </div>
+            <div class="top-bar-info">
+                <span><i class="fa-brands fa-whatsapp"></i> (48) 99608-5868</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#">
+                <img src="fotologo1.jpeg" alt="INSPECAR Logo" class="logo-img">
+            </a>
+            
+            <div class="menu-toggle" id="mobile-menu" aria-label="Abrir Menu">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#inicio" class="nav-link">Início</a></li>
+                <li><a href="#servicos" class="nav-link">Serviços</a></li>
+                <li><a href="#historia" class="nav-link">Nossa História</a></li>
+                <li><a href="#estrutura" class="nav-link">Estrutura</a></li>
+                <li><a href="#avaliacoes" class="nav-link">Avaliações</a></li>
+                <li><a href="#contato" class="nav-link">Contato</a></li>
+            </ul>
+
+            <a href="https://wa.me/5548996085868?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20INSPECAR" 
+               target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+               <i class="fa-brands fa-whatsapp"></i> Agendar Vistoria
+            </a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="hero">
+        <div class="container">
+            
+            <div class="hero-header">
+                <span class="badge"><i class="fa-solid fa-shield-halved"></i> Precisão Técnica & Credibilidade</span>
+                <h1>Segurança, confiança e transparência em cada vistoria.</h1>
+            </div>
+            
+            <div class="hero-fusion-banner">
+                <img src="fotohero.jpeg" alt="Comparativo procedência do veículo" class="hero-fusion-img">
+                <div class="hero-fusion-content">
+                    <p class="hero-fusion-text">Você realmente conhece a procedência do seu carro? Aqui nós te mostramos a realidade.</p>
+                    <img src="fotologo1.jpeg" alt="Logo Inspecar" class="hero-fusion-logo">
+                </div>
+            </div>
+
+            <div class="hero-form-container">
+                <h3>Agende sua Vistoria</h3>
+                <p>Preencha os dados abaixo e fale direto com nossos vistoriadores no WhatsApp.</p>
+                
+                <form id="hero-form" onsubmit="enviarMensagemFormulario(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="nome">Seu Nome</label>
+                            <input type="text" id="nome" class="form-control" placeholder="Digite seu nome completo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="servico">Serviço Desejado</label>
+                            <select id="servico" class="form-control" required>
+                                <option value="">Selecione o serviço...</option>
+                                <option value="Vistoria Cautelar">Vistoria Cautelar</option>
+                                <option value="Consulta de Leilão/Sinistro">Consulta de Leilão e Sinistro</option>
+                                <option value="Transferência">Transferência de Propriedade</option>
+                                <option value="Segunda Via Recibo">Segunda Via do Recibo</option>
+                                <option value="Troca de Placa">Troca de Placa</option>
+                                <option value="Alteração de Característica">Alteração de Característica</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem; padding: 1.1rem; font-size: 1.1rem;">
+                        <i class="fa-brands fa-whatsapp"></i> Iniciar Agendamento no WhatsApp
+                    </button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos" class="section-padding services-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Especialidades</span>
+                <h2 class="section-title">Nossos Serviços</h2>
+                <p class="section-subtitle">Soluções completas para regularização e avaliação técnica veicular.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card card-bg-cautelar">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h3>Vistoria Cautelar</h3>
+                        <p>Análise minuciosa da estrutura do veículo, histórico de sinistros, leilões e identificação de adulterações antes de fechar o negócio.</p>
+                    </div>
+                </div>
+
+                <div class="service-card card-bg-leilao">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                        <h3>Consultas de Leilão e Sinistro</h3>
+                        <p>Varredura completa em bancos de dados nacionais para verificar apontamentos anteriores, leilões e histórico de sinistros.</p>
+                    </div>
+                </div>
+
+                <div class="service-card card-bg-transferencia">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-car-side"></i></div>
+                        <h3>Transferência de Propriedade</h3>
+                        <p>Vistoria técnica exigida pelos órgãos de trânsito para a mudança legal de proprietário do veículo com total conformidade.</p>
+                    </div>
+                </div>
+
+                <div class="service-card card-bg-recibo">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-copy"></i></div>
+                        <h3>Segunda Via do Recibo</h3>
+                        <p>Inspeção regulamentar necessária para a emissão do novo Documento de Transferência (CRV) em caso de perda ou rasura.</p>
+                    </div>
+                </div>
+
+                <div class="service-card card-bg-placa">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-rectangle-ad"></i></div>
+                        <h3>Troca de Placa</h3>
+                        <p>Inspeção técnica veicular para adequação ao padrão Mercosul ou substituição por danos e perda da placa atual.</p>
+                    </div>
+                </div>
+
+                <div class="service-card card-bg-caracteristica">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <h3>Alteração de Característica</h3>
+                        <p>Vistoria e laudo para regularização no documento de alterações como suspensão, cor, combustível ou adaptações técnicas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HISTÓRIA & ESPECIALISTAS -->
+    <section id="historia" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Corpo Técnico</span>
+                <h2 class="section-title">Nossos Especialistas</h2>
+                <p class="section-subtitle">Conheça os profissionais por trás da precisão técnica da Inspecar.</p>
+            </div>
+
+            <div class="team-grid">
+                <!-- Matheus Geremias -->
+                <div class="team-card">
+                    <img src="fotomatheus.jpeg" alt="Matheus Geremias" class="team-avatar">
+                    <h3 class="team-name">Matheus Geremias</h3>
+                    <span class="team-role">Vistoriador Veicular</span>
+                    <p class="team-bio">
+                        Matheus Geremias atua há 16 anos no setor de vistoria veicular, oferecendo um serviço pautado pela ética, transparência e excelência. Especialista em análise cautelar e vistoria de veículos, tem como missão garantir segurança, confiança e tranquilidade aos clientes em cada negociação. Ao longo da carreira, conquistou a credibilidade de seus clientes por meio de um atendimento ágil, preciso e responsável. Como profissional da Inspecar Vistoria Veicular, busca constantemente elevar a qualidade dos serviços prestados. Acredita que cada vistoria é uma etapa fundamental para uma negociação segura e sem surpresas. Seu compromisso é proporcionar confiança em cada atendimento, sempre com respeito, profissionalismo e total dedicação.
+                    </p>
+                </div>
+
+                <!-- Eliezer Goulart -->
+                <div class="team-card">
+                    <img src="fotoeliezer.jpeg" alt="Eliezer Goulart" class="team-avatar">
+                    <h3 class="team-name">Eliezer Goulart</h3>
+                    <span class="team-role">VISTORIADOR VEICULAR</span>
+                    <p class="team-bio">
+                        Profissional com mais de 20 anos de experiência em vistorias cautelares e inspeções de sinistros para bancos e seguradoras. Especialista em avaliação veicular, identificação de irregularidades e emissão de laudos técnicos, atuando com ética, precisão e compromisso com a qualidade.<br><br>
+                        Atuou também como supervisor em vistorias cuidando de mais de 50 vistoriadores na região Sul, trazendo uma bagagem técnica única para a operação da Inspecar.
+                    </p>
+                </div>
+
+                <!-- Junior Goulart -->
+                <div class="team-card">
+                    <img src="fotojunior.jpeg" alt="Junior Goulart" class="team-avatar">
+                    <h3 class="team-name">Junior Goulart</h3>
+                    <span class="team-role">Vistoriador Veicular</span>
+                    <p class="team-bio">
+                        Sou Junior Goulart e atuo há 7 anos no ramo de vistoria veicular e cautelar. Nesse período, construí minha experiência com dedicação, responsabilidade e compromisso em oferecer um serviço de qualidade.<br><br>
+                        Meu objetivo é realizar cada vistoria com atenção aos detalhes, transparência e profissionalismo, garantindo mais segurança e confiança para meus clientes em cada negociação.
+                    </p>
+                </div>
+            </div>
+
+            <!-- História Inspecar -->
+            <div class="history-box">
+                <h3><i class="fa-solid fa-bookmark"></i> Nossa História</h3>
+                <p>
+                    A Inspecar Vistorias foi inaugurada em janeiro de 2026, em Criciúma, no bairro Nossa Senhora da Salete, unindo a experiência de profissionais apaixonados pelo setor automotivo. Com mais de 40 anos de experiência somados, Matheus Geremias, Eliezer Goulart e Junior Goulart decidiram transformar conhecimento e dedicação em um serviço de vistoria veicular confiável, técnico e imparcial. Nosso compromisso é oferecer segurança, transparência e confiança em cada vistoria, proporcionando tranquilidade para quem compra, vende ou regulariza um veículo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ESTRUTURA E PROCESSOS -->
+    <section id="estrutura" class="section-padding gallery-bg">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Transparência Técnica</span>
+                <h2 class="section-title">Estrutura & Procedimentos em Ação</h2>
+                <p class="section-subtitle">Instalações modernas e rigoroso padrão em cada etapa da inspeção.</p>
+            </div>
+
+            <h3 class="gallery-subtitle"><i class="fa-solid fa-building"></i> Estrutura da Unidade</h3>
+            <div class="structure-grid">
+                <div class="structure-item"><img src="estrutura1.jpeg" alt="Estrutura Inspecar 1"></div>
+                <div class="structure-item"><img src="estrutura3.jpeg" alt="Estrutura Inspecar 3"></div>
+            </div>
+
+            <h3 class="gallery-subtitle" style="margin-top: 2rem;"><i class="fa-solid fa-list-check"></i> Procedimentos de Vistoria</h3>
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-img-wrapper"><img src="Fotochassi.jpeg" alt="Conferência da identificação do chassi"></div>
+                    <div class="process-caption">CONFERÊNCIA DA IDENTIFICAÇÃO DO CHASSI</div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-img-wrapper"><img src="Fotohistorico.jpeg" alt="Análise do histórico do veículo"></div>
+                    <div class="process-caption">ANÁLISE DO HISTÓRICO DO VEÍCULO</div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-img-wrapper"><img src="Fotopintura.jpeg" alt="Inspeção da originalidade da pintura"></div>
+                    <div class="process-caption">INSPEÇÃO DA ORIGINALIDADE DA PINTURA</div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-img-wrapper"><img src="Fotoquilometragem.jpeg" alt="Análise da quilometragem registrada"></div>
+                    <div class="process-caption">ANÁLISE DA QUILOMETRAGEM REGISTRADA</div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-img-wrapper"><img src="Fotovidro.jpeg" alt="Inspeção da originalidade dos vidros"></div>
+                    <div class="process-caption">INSPEÇÃO DA ORIGINALIDADE DOS VIDROS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AVALIAÇÕES GOOGLE -->
+    <section id="avaliacoes" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="badge">Reconhecimento</span>
+                <h2 class="section-title">O que Dizem Nossos Clientes</h2>
+                <p class="section-subtitle">Avaliações reais de quem realizou laudos e vistorias conosco.</p>
+            </div>
+
+            <div class="google-badge-container">
+                <i class="fa-brands fa-google" style="font-size: 1.5rem; color: #4285F4;"></i>
+                <div>
+                    <div style="font-weight: 800; font-size: 1.1rem; color: var(--text-dark);">4.9 / 5.0</div>
+                    <div class="google-stars">
+                        <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+                <span style="font-size: 0.85rem; color: var(--text-muted);">Avaliações Reais no Google</span>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">RC</div>
+                        <div>
+                            <div class="reviewer-name">Ricardo Coan</div>
+                            <div class="google-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Atendimento impecável! O laudo cautelar me salvou de comprar um veículo rebaixado e com retoques na estrutura."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">FA</div>
+                        <div>
+                            <div class="reviewer-name">Fernando Alano</div>
+                            <div class="google-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Sempre faço minhas vistorias com eles. Agilidade fantástica e ambiente super organizado."</p>
+                </div>
+
+                <div class="review-card">
+                    <div class="reviewer-info">
+                        <div class="reviewer-avatar">MS</div>
+                        <div>
+                            <div class="reviewer-name">Mariana Silva</div>
+                            <div class="google-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        </div>
+                    </div>
+                    <p class="review-text">"Explicaram ponto a ponto o resultado do laudo. Super recomendo para quem quer comprar carro com segurança."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LOCALIZAÇÃO & CONTATO -->
+    <section id="contato" class="section-padding services-bg">
+        <div class="container">
+            <div class="contact-grid">
+                <div>
+                    <span class="badge">Localização & Contato</span>
+                    <h2 class="section-title">Venha Conhecer Nossa Unidade</h2>
+                    <p class="section-subtitle">Estamos prontos para atender você com total transparência e imparcialidade.</p>
+
+                    <div class="contact-info-list">
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
+                            <div class="contact-details">
+                                <h4>Endereço Exato</h4>
+                                <p>R. Duzentos e Noventa, 79 - Nossa Sra. da Salete, Criciúma - SC, 88813-390</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-brands fa-whatsapp"></i></div>
+                            <div class="contact-details">
+                                <h4>WhatsApp / Telefone</h4>
+                                <p>(48) 99608-5868</p>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <div class="contact-icon"><i class="fa-solid fa-clock"></i></div>
+                            <div class="contact-details">
+                                <h4>Horário de Funcionamento</h4>
+                                <p>Segunda a Sexta: 08:00 às 18:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- MAPA INCORPORADO E BOTÃO DIRETO DO GOOGLE MAPS -->
+                <div class="map-wrapper">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3493.582811467026!2d-49.3382615!3d-28.6880619!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x95217909934630b3%3A0x5d68eab8295b9a31!2sInspecar%20Vistoria%20Veicular%20e%20Cautelar%20-%20Crici%C3%BAma!5e0!3m2!1wpt-BR!2sbr!4v1710000000000!5m2!1wpt-BR!2sbr" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <a href="https://www.google.com/maps/place/Inspecar+Vistoria+Veicular+e+Cautelar+-+Crici%C3%BAma+-+R.+Duzentos+e+Noventa,+79+-+Nossa+Sra.+da+Salete,+Crici%C3%BAma+-+SC,+88813-390/@-28.6880619,-49.3382615,15z/data=!4m6!3m5!1s0x95217909934630b3:0x5d68eab8295b9a31!8m2!3d-28.6880619!4d-49.3382615!16s%2Fg%2F11yw_3b3nm" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="btn-mapa-rota">
+                        <i class="fa-solid fa-route"></i> Abrir no Google Maps / Traçar Rota
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#">
+                        <img src="logo2.jpeg" alt="INSPECAR Logo" class="footer-logo-img">
+                    </a>
+                    <p>Referência em vistoria veicular, cautelar e laudos técnicos. Transparência e segurança no bairro Nossa Senhora da Salete em Criciúma - SC.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Nossos Serviços</h4>
+                    <div class="footer-links">
+                        <a href="#servicos">Vistoria Cautelar</a>
+                        <a href="#servicos">Leilão e Sinistro</a>
+                        <a href="#servicos">Transferência de Propriedade</a>
+                        <a href="#servicos">Segunda Via do Recibo</a>
+                        <a href="#servicos">Troca de Placa</a>
+                    </div>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <div class="footer-links">
+                        <a href="#inicio">Início</a>
+                        <a href="#historia">Nossa História</a>
+                        <a href="#estrutura">Estrutura</a>
+                        <a href="#avaliacoes">Avaliações</a>
+                        <a href="#contato">Contato</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 INSPECAR Vistoria Veicular. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5548996085868?text=Ol%C3%A1%2C%20vim%20atrav%C3%A9s%20do%20site%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20a%20INSPECAR" 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Atendimento via WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS JS -->
+    <script>
+        const mobileMenuToggle = document.getElementById('mobile-menu');
+        const navMenu = document.getElementById('nav-menu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            const icon = mobileMenuToggle.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                const icon = mobileMenuToggle.querySelector('i');
+                if (icon) {
+                    icon.classList.add('fa-bars');
+                    icon.classList.remove('fa-xmark');
+                }
+            });
+        });
+
+        function enviarMensagemFormulario(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const servico = document.getElementById('servico').value;
+            
+            if (!nome || !servico) return;
+
+            const texto = `Olá! Meu nome é ${nome}. Vim através do site e gostaria de agendar/informações sobre: ${servico}.`;
+            const url = `https://wa.me/5548996085868?text=${encodeURIComponent(texto)}`;
+            
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
